@@ -111,6 +111,15 @@ DB_NAME=tsl
 TYPEORM_LOGGING=false
 ```
 
+## API Docs
+
+- Swagger UI: `http://localhost:3000/api/docs`
+- OpenAPI JSON: `http://localhost:3000/api-json`
+
+## Logging
+
+- Uses `AppLoggerService` with JSON messages. Levels depend on `NODE_ENV`.
+
 ## Migrations (PowerShell)
 - Generate migration from entities:
 ```
