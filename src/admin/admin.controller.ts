@@ -18,11 +18,14 @@ import { UpdateSignTypeDto } from './dto/update-sign-type.dto';
 import { CreateTrafficSignDto } from './dto/create-traffic-sign.dto';
 import { UpdateTrafficSignDto } from './dto/update-traffic-sign.dto';
 import { SignCategory } from '../entities/sign-type.entity';
+import { Roles } from '../users/utils/roles.decorator';
+import { UserRole } from '../entities/user.entity';
 import { JwtAuthGuard } from '../users/utils/jwt-auth.guard';
 
 @ApiTags('Admin')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
+@Roles(UserRole.ADMIN)
 @Controller('admin')
 export class AdminController {
   constructor(private readonly adminService: AdminService) {}

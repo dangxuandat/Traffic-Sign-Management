@@ -13,6 +13,13 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { AdminModule } from './admin/admin.module';
 import { TrafficSignsModule } from './traffic-signs/traffic-signs.module';
+import { WalletModule } from './wallet/wallet.module';
+import { SubmissionsModule } from './submissions/submissions.module';
+import { VotesModule } from './votes/votes.module';
+import { ReviewsModule } from './reviews/reviews.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { JwtAuthGuard } from './users/utils/jwt-auth.guard';
+import { RolesGuard } from './users/utils/roles.guard';
 
 @Module({
   imports: [
@@ -31,6 +38,11 @@ import { TrafficSignsModule } from './traffic-signs/traffic-signs.module';
     UsersModule,
     AdminModule,
     TrafficSignsModule,
+    WalletModule,
+    SubmissionsModule,
+    VotesModule,
+    ReviewsModule,
+    NotificationsModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST || 'localhost',
@@ -52,6 +64,14 @@ import { TrafficSignsModule } from './traffic-signs/traffic-signs.module';
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
     },
   ],
 })
